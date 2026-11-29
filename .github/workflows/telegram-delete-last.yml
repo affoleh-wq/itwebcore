@@ -1,0 +1,34 @@
+name: Удалить последний пост в Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Сколько последних сообщений удалить"
+        default: "1"
+      unmark_date:
+        description: "Снять отметку «опубликовано» с даты ГГГГ-ММ-ДД (чтобы пост можно было выложить заново)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Удалить
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COUNT: ${{ github.event.inputs.count }}
+        run: python3 tools/delete_last_post.py
+      - name: Снять отметку
+        if: github.event.inputs.unmark_date != ''
+        run: |
+          f="content/.posted/${{ github.event.inputs.unmark_date }}"
+          if [ -f "$f" ]; then
+            git config user.name "webcore-bot"; git config user.email "webcore-bot@users.noreply.github.com"
+            git rm -q "$f" && git commit -qm "Снята отметка публикации ${{ github.event.inputs.unmark_date }}" && git pull --rebase -q && git push
+          fi
