@@ -1,8 +1,9 @@
 # Генератор шаблонов постов в стиле «Интерфейс» (v2).
 # python3 make_v2.py  → пишет templates/v2/*.dc.html
-import pathlib
+import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'templates/v2'
+WORDMARK = re.sub(r'<title>.*?</title>', '', (ROOT / 'brand/logo/svg/webcore-wordmark.svg').read_text().strip()).replace('width="880" height="120"', 'height="30" width="220"')
 
 CSS = """
 .wc{position:relative;width:1080px;height:1350px;overflow:hidden;background:#050608;color:#eaebeb;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:64px 80px 0;display:flex;flex-direction:column;font-feature-settings:'tnum' 1,'ss01' 1}
@@ -11,13 +12,13 @@ CSS = """
 .wc .grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
 .wc .hair{position:absolute;right:-140px;top:130px;width:2px;height:760px;transform:rotate(30deg);transform-origin:top}
 .wc .px{position:absolute;width:16px;height:16px}
-.wc .top{position:relative;display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid rgba(234,235,235,.12)}
+.wc .top{position:relative;display:flex;align-items:center;height:40px}
+.wc .top svg{display:block}
 .wc .brand{display:flex;align-items:center;gap:14px;font:600 22px Inter;color:#eaebeb;letter-spacing:.5px}
 .wc .brand img{height:34px}
 .wc .issue{font:600 20px Inter;letter-spacing:3px;color:#8b95a7}
 .wc .issue b{color:#fff;font-weight:600}
-.wc .kick{position:relative;margin-top:56px;display:flex;align-items:center;gap:14px;font:600 22px/1 Inter;letter-spacing:5px;text-transform:uppercase;color:#08b9fd}
-.wc .kick:before{content:'';width:10px;height:10px;background:#12e0fd}
+.wc .kick{position:relative;margin-top:84px;display:flex;align-items:center;gap:14px;font:600 22px/1 Inter;letter-spacing:5px;text-transform:uppercase;color:#08b9fd}
 .wc .h1{position:relative;margin-top:26px;width:900px;font:800 100px/.94 'Exo 2';letter-spacing:-2.5px;color:#fff}
 .wc .h1 b{font-weight:800;background:linear-gradient(90deg,#2f8bff,#12e0fd);-webkit-background-clip:text;color:transparent}
 .wc .main{position:relative;flex:1;display:flex;flex-direction:column;gap:24px;margin-top:52px;min-height:0;margin-bottom:-40px}
@@ -67,8 +68,8 @@ def page(title, kicker, h1, body, cta, h1_top=0, stripe='left'):
 </helmet>
 <style>{CSS}</style>
 <div class="wc">
-<div class="light"></div>{deco}{px(880, 150)}
-<div class="top"><div class="brand"><img src="/_blob/e5e7d33c5ebe10cded658a893d9afceb" alt="">@itswebcore</div><div class="issue">№ <b>{num}</b> &nbsp;·&nbsp; {date}</div></div>
+<div class="light"></div>
+<div class="top">{WORDMARK}</div>
 <p class="kick">{kicker}</p>
 <h1 class="h1">{h1}</h1>
 <div class="main">{body}</div>
@@ -132,7 +133,7 @@ log = [('#8b95a7', '$ git log --week 01'), ('#08b9fd', '✓ 7 постов · 7 
 code = ''.join(f'<div style="font:500 36px/1.5 ui-monospace,Menlo,monospace;color:{c or "#050608"};white-space:pre">{t or " "}</div>' for c, t in log)
 P['w2-2_nedelya'] = page('Неделя блога', 'Кухня · неделя 01',
     'Неделя блога.<br><b>Что я понял</b>',
-    win(400, 'terminal — itswebcore', f'<div style="padding:32px 40px">{code}</div>', 'WEEK 01'),
+    win(400, 'terminal', f'<div style="padding:32px 40px">{code}</div>', 'WEEK 01'),
     'О чём писать дальше? Пиши ↓')
 
 # 06.12 — где теряете клиентов (опрос)
@@ -146,7 +147,7 @@ poll = (f'<div style="padding:28px 40px 32px"><div class="s" style="font-size:24
         f'<div class="t" style="margin:10px 0 8px">Где ты теряешь больше всего?</div>{opts}'
         f'<div class="note" style="margin-top:10px">0 голосов · твой может быть первым</div></div>')
 P['w2-3_gde-teryaem'] = page('Где теряете клиентов', 'Вопрос · твой бизнес',
-    'Где ты теряешь <b>клиентов?</b>', win(400, 'опрос · @itswebcore', poll, 'ОПРОС'),
+    'Где ты теряешь <b>клиентов?</b>', win(400, 'опрос', poll, 'ОПРОС'),
     'Ответь цифрой в комментариях →')
 
 # 07.12 — Google Карты
