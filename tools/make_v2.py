@@ -46,7 +46,7 @@ CSS = """
 
 ISSUE = {'Бесплатный разбор': ('07', '03.12'), '3 цифры о рекламе': ('08', '04.12'), 'Неделя блога': ('09', '05.12'),
          'Где теряете клиентов': ('10', '06.12'), 'Google Карты': ('11', '07.12'), 'Конверсии в Google Ads': ('12', '08.12'),
-         'AI в работе': ('13', '09.12'), '5 ошибок в форме': ('14', '10.12')}
+         'Скорость сайта': ('13', '09.12'), '5 ошибок в форме': ('14', '10.12')}
 
 def px(x, y):
     cols = ['#12e0fd', '#08b9fd', '#0139a1', '#08b9fd']
@@ -185,24 +185,24 @@ P['w2-5_konversii'] = page('Конверсии в Google Ads', 'Promote · Googl
     'Клик — <b>не клиент</b>', win(330, 'Google Ads · пример аккаунта', conv, 'ПРИМЕР'),
     'Как настроить — в Telegram')
 
-# 09.12 — AI
-def bubble(txt, me):
-    st = ('margin-left:auto;background:#0473f7;color:#fff' if me else 'background:#050608;border:1px solid rgba(234,235,235,.10);color:#eaebeb')
-    return f'<div style="max-width:700px;{st};padding:18px 24px;border-radius:20px;font:500 28px/1.35 Inter">{txt}</div>'
-heads = ('<div style="font:500 26px/1.6 Inter">'
-         '<div style="color:#fff">1. Имплант за 1 день — без боли</div>'
-         '<div style="color:#8b95a7;text-decoration:line-through">2. Лучшая клиника №1 в городе</div>'
-         '<div style="color:#fff">3. Консультация бесплатно · Ботаника</div>'
-         '<div style="color:#8b95a7">… ещё 12 вариантов</div></div>')
-chat = (f'<div style="padding:28px 32px;display:flex;flex-direction:column;gap:18px">'
-        f'{bubble("15 заголовков для рекламы стоматологии", True)}{bubble(heads, False)}'
-        f'<div style="display:flex;gap:12px;flex-wrap:wrap"><span class="tag cy">✓ выбираю сам</span><span class="tag ol">✗ «№1» — неправда</span></div></div>')
-cols = ('<div style="flex:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:8px 32px 0">'
-        '<div style="border-top:2px solid #08b9fd;padding-top:18px"><div class="t" style="font-size:30px">Помогает</div><div class="s" style="font-size:26px;margin-top:6px">черновики, код, структура</div></div>'
-        '<div style="border-top:2px solid rgba(234,235,235,.3);padding-top:18px"><div class="t" style="font-size:30px">Не доверяю</div><div class="s" style="font-size:26px;margin-top:6px">цифры, тексты «как есть», данные клиентов</div></div></div>')
-P['w2-6_ai'] = page('AI в работе', 'Кухня · AI',
-    'AI — быстрый <b>стажёр</b>', win(290, 'чат с AI · пример', chat + cols, 'ПРИМЕР'),
-    'А ты доверяешь AI? Пиши ↓')
+# 09.12 — скорость сайта перед рекламой
+gauge = ('<div style="display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;padding:34px 40px 26px;border-bottom:1px solid rgba(234,235,235,.08)">'
+         '<div style="position:relative;width:220px;height:220px;border-radius:50%;background:conic-gradient(#08b9fd 0 38%,rgba(234,235,235,.08) 38% 100%)">'
+         '<div style="position:absolute;inset:14px;border-radius:50%;background:#0d121a;display:flex;flex-direction:column;align-items:center;justify-content:center">'
+         '<div style="font:800 84px/1 \'Exo 2\';color:#fff">38</div><div class="s" style="font-size:20px;letter-spacing:3px;font-weight:600;margin-top:6px">ИЗ 100</div></div></div>'
+         '<div><div class="t">Скорость на телефоне</div><div class="s" style="margin-top:8px">Мобильный интернет, не Wi-Fi</div>'
+         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px">'
+         '<div><div class="s" style="font-size:21px">Первый экран</div><div style="font:800 46px \'Exo 2\';color:#fff">5,8 с</div></div>'
+         '<div><div class="s" style="font-size:21px">Картинки</div><div style="font:800 46px \'Exo 2\';color:#fff">4,2 МБ</div></div></div></div></div>')
+chk = ''
+for ok, a, b in [(0, 'Сжать картинки', 'Главная причина медленных сайтов'), (1, 'Первый экран', 'За 3 секунды ясно, что продают'),
+                 (1, 'Кнопка связи', 'Телефон или мессенджер без прокрутки')]:
+    box = ('<div style="width:40px;height:40px;border-radius:10px;background:#08b9fd;color:#050608;font:800 28px Inter;display:flex;align-items:center;justify-content:center">✓</div>'
+           if ok else '<div style="width:40px;height:40px;border-radius:10px;border:1.5px solid rgba(234,235,235,.3)"></div>')
+    chk += f'<div class="row" style="grid-template-columns:40px 1fr;padding:18px 0">{box}<div><div class="t" style="font-size:30px">{a}</div><div class="s" style="font-size:24px">{b}</div></div></div>'
+P['w2-6_skorost'] = page('Скорость сайта', 'Build · проверка перед рекламой',
+    'Клик оплачен. <b>Сайт грузится</b>', win(0, 'проверка сайта · пример', gauge + f'<div style="padding:6px 40px 0">{chk}</div>', 'ПРИМЕР'),
+    '')
 
 # 10.12 — форма заявки
 def fld(lbl, mark, star=False, h=64):

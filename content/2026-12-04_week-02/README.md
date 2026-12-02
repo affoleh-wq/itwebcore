@@ -7,7 +7,7 @@
 | Вс 06.12 | Где твой бизнес теряет клиентов? (вопрос) | [03_2026-12-06_vs_gde-teryaete-klientov](./03_2026-12-06_vs_gde-teryaete-klientov/) |
 | Пн 07.12 | Профиль в Google Картах | [04_2026-12-07_pn_google-karty](./04_2026-12-07_pn_google-karty/) |
 | Вт 08.12 | Клик — не клиент: конверсии в Google Ads | [05_2026-12-08_vt_konversii-google-ads](./05_2026-12-08_vt_konversii-google-ads/) |
-| Ср 09.12 | AI в моей работе | [06_2026-12-09_sr_ai-v-rabote](./06_2026-12-09_sr_ai-v-rabote/) |
+| Ср 09.12 | Клик оплачен, а сайт ещё грузится | [06_2026-12-09_sr_skorost-sayta](./06_2026-12-09_sr_skorost-sayta/) |
 | Чт 10.12 | 5 ошибок в форме заявки | [07_2026-12-10_cht_forma-zayavki](./07_2026-12-10_cht_forma-zayavki/) |
 
 Telegram — автоматически в 10:13, Instagram — Metricool в 10:17.
