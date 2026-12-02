@@ -12,3 +12,12 @@ python3 render.py '[["../templates/week-01/Main.dc.html", "../out/post.png"]]'
 ## make_logo.py — векторный логотип
 
 `python3 make_logo.py` пересобирает все SVG в `out/`.
+
+## make_v2.py — шаблоны в стиле «Интерфейс»
+
+С 03.12.2026 визуалы постов — заголовок + «экран» (отчёт, калькулятор, чат, опрос, форма). Данные на экранах — условный пример с пометкой «ПРИМЕР».
+
+```
+cd tools && python3 make_v2.py      # пишет templates/v2/*.dc.html
+python3 render.py '[["../templates/v2/w2-1_3-cifry.dc.html", "../out/post.png"]]'
+```
