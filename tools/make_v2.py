@@ -40,7 +40,7 @@ CSS = """
 .wc .ol{border:1px solid rgba(234,235,235,.18);color:#8b95a7}
 .wc .cta{position:absolute;right:80px;bottom:56px;z-index:5;display:flex;align-items:center;gap:16px;background:#fff;color:#050608;font:700 26px Inter;padding:20px 30px 20px 32px;border-radius:999px;letter-spacing:-.2px;outline:8px solid #050608}
 .wc .cta i{font-style:normal;width:40px;height:40px;border-radius:20px;background:#0473f7;color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px Inter}
-.wc .fade{position:absolute;left:0;right:0;bottom:0;height:220px;z-index:4;background:linear-gradient(180deg,transparent,#050608 85%)}
+.wc .fade{position:absolute;left:0;right:0;bottom:0;height:160px;z-index:4;background:linear-gradient(180deg,transparent,#050608 85%)}
 .wc .note{font:500 22px Inter;color:#8b95a7}
 """
 
@@ -74,7 +74,6 @@ def page(title, kicker, h1, body, cta, h1_top=0, stripe='left'):
 <h1 class="h1">{h1}</h1>
 <div class="main">{body}</div>
 <div class="fade"></div>
-<div class="cta">{cta}<i>{arrow}</i></div>
 <div class="grain"></div>
 </div>
 </x-dc>
@@ -86,7 +85,7 @@ def win(top, name, inner, tag='', grow=True):
     g = '' if grow else 'flex:none;'
     return (f'<div class="win" style="{g}">'
             f'<div class="bar"><i></i><i></i><i></i><span>{name}</span>{em}</div>'
-            f'<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding-bottom:150px;min-height:0">{inner}</div></div>')
+            f'<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding-bottom:110px;min-height:0">{inner}</div></div>')
 
 P = {}
 
