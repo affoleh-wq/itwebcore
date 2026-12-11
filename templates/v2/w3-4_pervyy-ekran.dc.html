@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Первый экран</title></head><body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<style>
+.wc{position:relative;width:1080px;height:1350px;overflow:hidden;background:#050608;color:#eaebeb;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:64px 80px 0;display:flex;flex-direction:column;font-feature-settings:'tnum' 1,'ss01' 1}
+.wc *{box-sizing:border-box;margin:0}
+.wc .light{position:absolute;inset:0;background:radial-gradient(720px 560px at 78% 78%,rgba(4,115,247,.22),transparent 70%),radial-gradient(520px 420px at 8% 0%,rgba(1,57,161,.18),transparent 70%)}
+.wc .grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.wc .hair{position:absolute;right:-140px;top:130px;width:2px;height:760px;transform:rotate(30deg);transform-origin:top}
+.wc .px{position:absolute;width:16px;height:16px}
+.wc .top{position:relative;display:flex;align-items:center;height:40px}
+.wc .top svg{display:block}
+.wc .brand{display:flex;align-items:center;gap:14px;font:600 22px Inter;color:#eaebeb;letter-spacing:.5px}
+.wc .brand img{height:34px}
+.wc .issue{font:600 20px Inter;letter-spacing:3px;color:#8b95a7}
+.wc .issue b{color:#fff;font-weight:600}
+.wc .kick{position:relative;margin-top:84px;display:flex;align-items:center;gap:14px;font:600 22px/1 Inter;letter-spacing:5px;text-transform:uppercase;color:#08b9fd}
+.wc .h1{position:relative;margin-top:26px;width:900px;font:800 100px/.94 'Exo 2';letter-spacing:-2.5px;color:#fff}
+.wc .h1 b{font-weight:800;background:linear-gradient(90deg,#2f8bff,#12e0fd);-webkit-background-clip:text;color:transparent}
+.wc .main{position:relative;flex:1;display:flex;flex-direction:column;gap:24px;margin-top:52px;min-height:0;margin-bottom:-40px}
+.wc .win{position:relative;flex:1;display:flex;flex-direction:column;border-radius:22px 22px 0 0;overflow:hidden;background:linear-gradient(180deg,#121823,#0b0f16 60%);border:1px solid rgba(234,235,235,.14);border-bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.wc .bar{flex:none;height:60px;border-bottom:1px solid rgba(234,235,235,.08);display:flex;align-items:center;gap:9px;padding:0 26px;font:500 21px Inter;color:#8b95a7;background:rgba(255,255,255,.02)}
+.wc .bar i{width:12px;height:12px;border-radius:6px;background:rgba(234,235,235,.16);display:block}
+.wc .bar span{margin-left:18px;padding:7px 16px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(234,235,235,.06)}
+.wc .bar em{margin-left:auto;font-style:normal;font:600 17px Inter;letter-spacing:3px;color:#08b9fd;border:1px solid rgba(8,185,253,.4);border-radius:999px;padding:6px 14px}
+.wc .n{font:800 56px/1 'Exo 2';background:linear-gradient(180deg,#12e0fd,#0473f7);-webkit-background-clip:text;color:transparent}
+.wc .t{font:600 33px/1.2 Inter;color:#fff;letter-spacing:-.3px}
+.wc .s{font:400 25px/1.35 Inter;color:#8b95a7}
+.wc .row{display:grid;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid rgba(234,235,235,.08)}
+.wc .row:last-child{border-bottom:0}
+.wc .track{height:6px;background:rgba(234,235,235,.08);margin-top:14px;border-radius:3px;overflow:hidden}
+.wc .fill{height:6px;background:linear-gradient(90deg,#0473f7,#12e0fd);border-radius:3px}
+.wc .tag{display:inline-block;font:600 22px Inter;padding:10px 18px;border-radius:999px;letter-spacing:.3px}
+.wc .cy{background:#08b9fd;color:#050608}
+.wc .bl{background:#0473f7;color:#fff}
+.wc .ol{border:1px solid rgba(234,235,235,.18);color:#8b95a7}
+.wc .cta{position:absolute;right:80px;bottom:56px;z-index:5;display:flex;align-items:center;gap:16px;background:#fff;color:#050608;font:700 26px Inter;padding:20px 30px 20px 32px;border-radius:999px;letter-spacing:-.2px;outline:8px solid #050608}
+.wc .cta i{font-style:normal;width:40px;height:40px;border-radius:20px;background:#0473f7;color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px Inter}
+.wc .fade{position:absolute;left:0;right:0;bottom:0;height:160px;z-index:4;background:linear-gradient(180deg,transparent,#050608 85%)}
+.wc .note{font:500 22px Inter;color:#8b95a7}
+</style>
+<div class="wc">
+<div class="light"></div>
+<div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="190 723 880 120" height="30" width="220" role="img" aria-label="WebCore"><g id="wordmark"><g fill="#ffffff" stroke="#ffffff"><polygon points="210.5,743 225.5,743 259.5,823 244.5,823"/><polygon points="274.5,743 289.5,743 259.5,823 244.5,823"/><polygon points="274.5,743 289.5,743 319.5,823 304.5,823"/><polygon points="338.5,743 353.5,743 319.5,823 304.5,823"/><rect x="384" y="743" width="15" height="80"/><rect x="384" y="743" width="76" height="14"/><rect x="384" y="777" width="75" height="14"/><rect x="384" y="809" width="76" height="14"/><path d="M500.0 743 V823 M493 750.0 H557 A11 11 0 0 1 568 761 V775 A11 11 0 0 1 557 786 H500.0 M500.0 786 H560 A11 11 0 0 1 571 797 V805 A11 11 0 0 1 560 816.0 H493" fill="none" stroke-width="14"/></g><g fill="#0085fe" stroke="#0085fe"><path d="M698 750.0 H634 A13 13 0 0 0 621.0 763 V803 A13 13 0 0 0 634 816.0 H698" fill="none" stroke-width="14"/><path d="M751 750.0 H801 A13 13 0 0 1 814 763 V803 A13 13 0 0 1 801 816.0 H751 A13 13 0 0 1 738.0 803 V763 A13 13 0 0 1 751 750.0 Z" fill="none" stroke-width="14"/><path d="M864.0 823 V743 M857 750.0 H921 A11 11 0 0 1 932 761 V775 A11 11 0 0 1 921 786 H864.0" fill="none" stroke-width="14"/><polygon points="897,793 914,793 942,823 923,823"/><rect x="975" y="743" width="15" height="80"/><rect x="975" y="743" width="76" height="14"/><rect x="975" y="777" width="75" height="14"/><rect x="975" y="809" width="76" height="14"/></g></g></svg></div>
+<p class="kick">Build · первый экран</p>
+<h1 class="h1">Первый экран: <b>5 вещей</b></h1>
+<div class="main"><div style="display:flex;gap:70px;padding-left:70px"><div style="position:relative;flex:none;width:420px;height:850px;border:3px solid #1c2430;border-radius:48px;background:#0e1218;padding:60px 30px 30px"><div style="position:absolute;left:150px;top:18px;width:120px;height:22px;border-radius:11px;background:#050608"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:34px"><div style="font:800 24px 'Exo 2';color:#fff">LOGO</div><div style="width:36px;height:4px;background:#8b95a7;box-shadow:0 10px 0 #8b95a7,0 -10px 0 #8b95a7"></div></div><div style="font:800 40px/1.08 'Exo 2';color:#fff">Ремонт iPhone за 1 день</div><div style="font:500 24px Inter;color:#8b95a7;margin-top:14px">📍 Кишинёв, Центр</div><div style="height:76px;border-radius:14px;background:#0473f7;color:#fff;font:700 27px Inter;display:flex;align-items:center;justify-content:center;margin-top:38px">Узнать цену</div><div style="height:70px;border-radius:14px;border:1.5px solid rgba(8,185,253,.5);color:#08b9fd;font:600 25px Inter;display:flex;align-items:center;justify-content:center;margin-top:14px">Написать в Telegram</div><div style="margin-top:34px;font:600 25px Inter;color:#fff">★ 4,9 · Google</div><div style="font:400 22px Inter;color:#8b95a7;margin-top:6px">отзывы клиентов · 6 лет работы</div><div style="position:absolute;left:30px;right:30px;bottom:30px;height:150px;border-radius:16px;background:linear-gradient(135deg,#1a2230,#0b0f16)"></div><div style="position:absolute;left:-70px;top:132px;width:48px;height:48px;border-radius:12px;background:#08b9fd;color:#050608;font:800 28px 'Exo 2';display:flex;align-items:center;justify-content:center">1</div><div style="position:absolute;left:-70px;top:230px;width:48px;height:48px;border-radius:12px;background:#08b9fd;color:#050608;font:800 28px 'Exo 2';display:flex;align-items:center;justify-content:center">2</div><div style="position:absolute;left:-70px;top:318px;width:48px;height:48px;border-radius:12px;background:#08b9fd;color:#050608;font:800 28px 'Exo 2';display:flex;align-items:center;justify-content:center">3</div><div style="position:absolute;left:-70px;top:400px;width:48px;height:48px;border-radius:12px;background:#08b9fd;color:#050608;font:800 28px 'Exo 2';display:flex;align-items:center;justify-content:center">4</div><div style="position:absolute;left:-70px;top:500px;width:48px;height:48px;border-radius:12px;background:#08b9fd;color:#050608;font:800 28px 'Exo 2';display:flex;align-items:center;justify-content:center">5</div></div><div style="width:400px"><div style="display:grid;grid-template-columns:48px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(234,235,235,.10)"><div style="font:800 40px/1 'Exo 2';color:#08b9fd">1</div><div><div class="t" style="font-size:28px">Что и для кого</div><div class="s" style="font-size:23px">Не «Добро пожаловать»</div></div></div><div style="display:grid;grid-template-columns:48px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(234,235,235,.10)"><div style="font:800 40px/1 'Exo 2';color:#08b9fd">2</div><div><div class="t" style="font-size:28px">Где работаешь</div><div class="s" style="font-size:23px">Город или район</div></div></div><div style="display:grid;grid-template-columns:48px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(234,235,235,.10)"><div style="font:800 40px/1 'Exo 2';color:#08b9fd">3</div><div><div class="t" style="font-size:28px">Одна главная кнопка</div><div class="s" style="font-size:23px">«Узнать цену», «Записаться»</div></div></div><div style="display:grid;grid-template-columns:48px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(234,235,235,.10)"><div style="font:800 40px/1 'Exo 2';color:#08b9fd">4</div><div><div class="t" style="font-size:28px">Мессенджер</div><div class="s" style="font-size:23px">WhatsApp или Telegram</div></div></div><div style="display:grid;grid-template-columns:48px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(234,235,235,.10)"><div style="font:800 40px/1 'Exo 2';color:#08b9fd">5</div><div><div class="t" style="font-size:28px">Причина доверять</div><div class="s" style="font-size:23px">Рейтинг, отзывы, годы</div></div></div></div></div></div>
+<div class="fade"></div>
+<div class="grain"></div>
+</div>
+</x-dc>
+</body></html>
