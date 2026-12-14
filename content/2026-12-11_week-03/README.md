@@ -10,4 +10,4 @@
 | Ср 16.12 | Бот напомнил. Клиент пришёл | [06_2026-12-16_sr_napominaniya-o-zapisi](./06_2026-12-16_sr_napominaniya-o-zapisi/) |
 | Чт 17.12 | Как получить отзывы в Google | [07_2026-12-17_cht_otzyvy-v-google](./07_2026-12-17_cht_otzyvy-v-google/) |
 
-Telegram — автоматически в 10:13, Instagram — Metricool в 10:17.
+Telegram — автоматически в 11:00, Instagram — Metricool в 11:00.

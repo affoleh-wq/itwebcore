@@ -2,4 +2,4 @@
 
 Пост с картинкой «Google Таблица с заявками». Имена — условный пример.
 
-Telegram — автоматически в 10:13, Instagram — Metricool в 10:17.
+Telegram — автоматически в 11:00, Instagram — Metricool в 11:00.

@@ -2,8 +2,11 @@ name: Пост дня в Telegram
 
 on:
   schedule:
-    - cron: "7 8 * * *"    # каждый день ~10:07–10:30 по Кишинёву (GitHub часто запускает с опозданием)
-    - cron: "47 8 * * *"   # запасной запуск, если первый GitHub пропустил; повтора не будет — пост отмечается в content/.posted/
+    # Основной запуск — в 11:00 по Кишинёву через запланированную задачу (workflow_dispatch).
+    # Эти два — запасные. GitHub часто запускает расписание на много часов позже,
+    # поэтому ниже стоит проверка: по расписанию пост уходит только с 11:00 до 20:59 по Кишинёву.
+    - cron: "15 9 * * *"
+    - cron: "45 10 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -31,7 +34,11 @@ jobs:
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
-          if [ -z "$TOKEN" ]; then echo "Секрет TELEGRAM_BOT_TOKEN не задан — пропускаю."; echo "ready=no" >> "$GITHUB_OUTPUT"; else echo "ready=yes" >> "$GITHUB_OUTPUT"; fi
+          H=$(TZ=Europe/Chisinau date +%-H)
+          if [ -z "$TOKEN" ]; then echo "Секрет TELEGRAM_BOT_TOKEN не задан — пропускаю."; echo "ready=no" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 11 ] || [ "$H" -gt 20 ]; }; then
+            echo "Запуск по расписанию в $H ч по Кишинёву — вне окна 11:00–20:59, пропускаю."; echo "ready=no" >> "$GITHUB_OUTPUT"
+          else echo "ready=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Опубликовать
         if: steps.check.outputs.ready == 'yes'
         env:

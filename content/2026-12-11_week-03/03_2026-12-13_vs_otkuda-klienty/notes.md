@@ -2,4 +2,4 @@
 
 Пост-опрос. В Instagram можно продублировать опросом в сторис с теми же 4 вариантами.
 
-Telegram — автоматически в 10:13, Instagram — Metricool в 10:17.
+Telegram — автоматически в 11:00, Instagram — Metricool в 11:00.

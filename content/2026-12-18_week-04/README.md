@@ -10,4 +10,4 @@
 | Ср 23.12 | AI-ассистент на частые вопросы | [06_2026-12-23_sr_ai-assistent](./06_2026-12-23_sr_ai-assistent/) |
 | Чт 24.12 | Январь: 5 дел для маркетинга | [07_2026-12-24_cht_plan-na-yanvar](./07_2026-12-24_cht_plan-na-yanvar/) |
 
-Telegram — автоматически в 10:13, Instagram — Metricool в 10:17.
+Telegram — автоматически в 11:00, Instagram — Metricool в 11:00.
