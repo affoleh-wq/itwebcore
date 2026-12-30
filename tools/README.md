@@ -25,3 +25,7 @@ python3 render.py '[["../templates/v2/w2-1_3-cifry.dc.html", "../out/post.png"]]
 ## make_v3.py — шаблоны недель 3–4
 
 `python3 make_v3.py` пишет `templates/v2/w3-*.dc.html` и `w4-*.dc.html` (посты 11–24.12.2026) на тех же стилях, что make_v2.
+
+## make_v4.py — шаблоны недель 5–8
+
+`python3 make_v4.py` пишет `templates/v2/w5-*.dc.html` … `w8-*.dc.html` (посты 08.01–04.02.2027, с рубрикой «Разбор» по пн и чт) на тех же стилях.
